@@ -1,224 +1,729 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XoYokeBridge - Advanced Flight Hardware Bridge for Xbox MSFS</title>
-    <style>
-        :root {
-            --primary-color: #0078d4;
-            --text-dark: #24292e;
-            --text-light: #586069;
-            --bg-light: #f6f8fa;
-            --border-color: #e1e4e8;
-            --warning-bg: #fff8e1;
-            --warning-border: #ffe082;
-            --warning-text: #b78103;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XOANON LLC | Simulation Hardware, Embedded Systems &amp; HMI Engineering</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f17;
+      --bg-card: #131a26;
+      --bg-card-hover: #182232;
+      --border: #263248;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --warning-bg: rgba(234, 179, 8, 0.1);
+      --warning-border: #ca8a04;
+      --success: #10b981;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: #ffffff;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-        .logo-container {
-            margin-bottom: 20px;
-        }
+    a:hover {
+      text-decoration: underline;
+    }
 
-        .logo-placeholder {
-            display: inline-block;
-            width: 120px;
-            height: 120px;
-            background-color: var(--bg-light);
-            border: 2px dashed var(--border-color);
-            border-radius: 8px;
-            line-height: 120px;
-            color: var(--text-light);
-            font-size: 14px;
-        }
+    /* Navigation */
+    header {
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-        .logo-img {
-            max-width: 150px;
-            height: auto;
-        }
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
 
-        h1 {
-            font-size: 2.2rem;
-            color: var(--text-dark);
-            line-height: 1.3;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+      cursor: pointer;
+    }
 
-        h2 {
-            font-size: 1.5rem;
-            color: var(--text-dark);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
-            margin-top: 40px;
-            margin-bottom: 16px;
-        }
+    .brand-badge {
+      background: var(--accent-glow);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
 
-        p {
-            color: var(--text-light);
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            text-align: justify;
-        }
+    nav {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
 
-        .download-section {
-            text-align: center;
-            margin: 40px 0;
-            padding: 30px;
-            background-color: var(--bg-light);
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-        }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        .download-button {
-            display: inline-block;
-            text-decoration: none;
-            transition: transform 0.2s ease;
-        }
+    .nav-btn:hover {
+      color: #fff;
+      background: var(--bg-card);
+    }
 
-        .download-button:hover {
-            transform: scale(1.03);
-        }
+    .nav-btn.active {
+      color: #fff;
+      background: var(--bg-card);
+      border-color: var(--border);
+    }
 
-        .download-button img {
-            max-width: 250px;
-            height: auto;
-            display: block;
-        }
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
 
-        ol {
-            padding-left: 20px;
-            margin-bottom: 30px;
-        }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
 
-        li {
-            color: var(--text-light);
-            font-size: 1.05rem;
-            margin-bottom: 12px;
-        }
+    .page-section.active {
+      display: block;
+    }
 
-        .transparency-note {
-            background-color: var(--warning-bg);
-            border: 1px solid var(--warning-border);
-            border-radius: 8px;
-            padding: 20px;
-            margin-top: 40px;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        .transparency-note h3 {
-            margin-top: 0;
-            color: var(--warning-text);
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(145deg, #131a26 0%, #0d131f 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3rem 2.5rem;
+      margin-bottom: 2.5rem;
+    }
 
-        .transparency-note p {
-            color: #6d4c41;
-            font-size: 0.95rem;
-            margin-bottom: 0;
-        }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
 
-        .tracking-id {
-            font-family: monospace;
-            background-color: rgba(0, 0, 0, 0.05);
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
+    h1 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
 
-        footer {
-            margin-top: 60px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-    </style>
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 1rem;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: #fff;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 780px;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f17;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+
+    .card-highlight {
+      border-left: 4px solid var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-current {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .tag-nearterm {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .tag-future {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    /* Product Specific Boxes */
+    .product-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .product-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem;
+    }
+
+    .note-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      color: var(--text-main);
+    }
+
+    .warning-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .warning-box h3 {
+      color: #fde047;
+    }
+
+    .warning-box p {
+      color: #fef08a;
+    }
+
+    ol.install-steps {
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    ol.install-steps li {
+      margin-bottom: 0.6rem;
+      padding-left: 0.35rem;
+    }
+
+    .download-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      background: #0d131f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .download-icon {
+      width: 22px;
+      height: 22px;
+      vertical-align: middle;
+    }
+
+    /* Founder Box */
+    .founder-card {
+      background: linear-gradient(135deg, #131a26 0%, #172133 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .credentials-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      list-style: none;
+    }
+
+    .credentials-list li {
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 2rem 1.25rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <div class="logo-container">
-                <img src="logo.png" alt="XoYokeBridge Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-                <div class="logo-placeholder" style="display: none;">XoYokeBridge</div>
-            </div>
-            <h1>Advanced Custom Hardware Bridge for Xbox Microsoft Flight Simulator (MSFS) using Logitech Yoke</h1>
-        </header>
+  <!-- Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="switchTab('overview')">
+        <span>XOANON LLC</span>
+        <span class="brand-badge">SIMULATION &amp; HMI</span>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button class="nav-btn" data-tab="xoyokebridge" onclick="switchTab('xoyokebridge')">XoYokeBridge</button>
+        <button class="nav-btn" data-tab="about" onclick="switchTab('about')">About Xoanon</button>
+        <button class="nav-btn" data-tab="roadmap" onclick="switchTab('roadmap')">Product Roadmap</button>
+        <button class="nav-btn" data-tab="partnerships" onclick="switchTab('partnerships')">OEM / ODM Partnerships</button>
+      </nav>
+    </div>
+  </header>
 
-        <main>
-            <h2>XoYokeBridge - Hardware that connects to Logitech Yoke</h2>
-            <p>The XoYokeBridge hardware-and-firmware system empowers you to use a Logitech flight yoke, throttle quadrant, and rudder pedals to control Microsoft Flight Simulator on an Xbox ecosystem. The XoYokeBridge hardware unit connects directly to your Logitech equipment, instantly recognizing the yoke, switches, and pedal inputs to read your movements with precision. Operating over your home Wi-Fi network, it automatically locates your network's computer to beam your real-time control data across the room with near-zero latency, using integrated indicator lights to display streaming status, automatically recovering from temporary network drops, and featuring a built-in setup interface for effortless network updates.</p>
+  <main>
 
-            <h2>XoYokeBridge v1.0 - Software</h2>
-            <p>Seamlessly map your custom hardware input data directly into the Xbox ecosystem using an automated local virtualization layer.</p>
-            <p>The XoYokeBridge software receives this wireless data stream, cleans and calibrates the control signals, and converts them into a virtual Xbox controller format. The Xbox app or Microsoft Flight Simulator then reads the flight hardware as a native, fully responsive game controller. In simple terms, the entire system acts like a high-speed wireless translator that captures commands from your flight controls and instantly converts them into standard Xbox inputs, allowing you to fly your aircraft without long, messy USB cables. You can hide the PC.</p>
+    <!-- TAB 1: CORPORATE & PRODUCT OVERVIEW -->
+    <section id="overview" class="page-section active">
+      <div class="hero">
+        <div class="eyebrow">U.S. Simulation Engineering &amp; Hardware Development</div>
+        <h1>Practical Simulation Hardware, Embedded Systems &amp; HMI Solutions</h1>
+        <p>
+          <strong>XOANON LLC</strong> is a U.S.-based technology company focused on simulation products, specialized gaming hardware, embedded electronics, software development, and human-machine interface (HMI) technologies for consumer, enthusiast, and professional training markets.
+        </p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="switchTab('xoyokebridge')">Explore XoYokeBridge v1.0</button>
+          <button class="btn btn-secondary" onclick="switchTab('partnerships')">OEM / ODM Partnerships</button>
+          <button class="btn btn-secondary" onclick="switchTab('about')">About XOANON LLC</button>
+        </div>
+      </div>
 
-            <h2>Installation Instructions</h2>
-<div style="background-color: #f6f8fa; border: 1px solid #e1e4e8; padding: 20px; border-radius: 8px; margin-bottom: 25px;">
-    <p style="color: #586069; margin: 0; font-size: 1.05rem;"><strong>📦 System Note:</strong> The configuration installer automatically coordinates the verified, industry-standard <strong>ViGEmBus Framework</strong> onto your machine to cleanly bridge flight hardware mechanics directly into the Windows gaming environment. No other software or separate driver downloads are required.</p>
-</div>
-
-            
-            <div class="download-section">
-                <a href="XoYokeBridge_Setup.exe" class="download-button" download="XoYokeBridge_Setup.exe">
-                    <img src="download-icon.png" alt="Download XoYokeBridge Installer" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <button style="display: none; padding: 12px 24px; background-color: #0078d4; color: white; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer;">Download XoYokeBridge Installer (.exe)</button>
-                </a>
-            </div>
-
-            <ol>
-                <li>Click the Download button above and save the installer to your device.</li>
-                <li>Double-click XoYokeBridge_Setup.exe to initiate the configuration wizard.</li>
-                <li>Review and accept the End User License Agreement (EULA) registered under XOANON LLC.</li>
-                <li>The setup interface will automatically initialize the essential ViGEmBus framework in the background.</li>
-                <li>Toggle the checkbox to generate a desktop utility shortcut icon, and click Finish to complete deployment.</li>
-            </ol>
-
-         <div class="transparency-note">
-                <h3>Developer Transparency & Legal Disclaimers</h3>
-                <p>Because XoYokeBridge is an independent, specialized flight simulation tool delivered directly from our domain rather than standard retail store frameworks, browsers or Windows SmartScreen may flag the initial download as unrecognized.</p>
-                <p style="margin-top: 10px; margin-bottom: 10px;">This is expected behavior for specialized indie development utilities. The underlying application architecture has been formally analyzed and officially cleared of all malware and security flags by Microsoft Security Intelligence (Tracking ID: <span class="tracking-id">7a596422-0704-4292-894e-f90cbae0188e</span>).</p>
-                <p style="margin-top: 10px; margin-bottom: 15px;">To safely run the deployment wizard: Click <strong>More Info</strong> inside the blue alert interface overlay, and select <strong>Run Anyway</strong>.</p>
-    
-                <hr style="border: 0; border-top: 1px solid dashed; opacity: 0.2; margin-bottom: 15px;">
-    
-                <p style="font-size: 0.85em; line-height: 1.4; opacity: 0.85;"><strong>Trademark Notice:</strong> XoYokeBridge is an independent aftermarket utility created by Xoanon LLC. It is not affiliated with, authorized, licensed, sponsored, or endorsed by Microsoft Corporation or Logitech Europe S.A. Xbox®, Xbox App, and Microsoft® Flight Simulator are trademarks of Microsoft Corp. Logitech® is a trademark of Logitech S.A. All third-party marks belong strictly to their respective owners and are used here solely to describe hardware and system compatibility.</p>
+      <div class="grid-3">
+        <div class="card card-highlight">
+          <span class="tag tag-current">Commercial Product</span>
+          <h3>XoYokeBridge System</h3>
+          <p>
+            Custom hardware-and-firmware wireless bridge enabling Logitech flight yokes, throttle quadrants, and rudder pedals to operate natively on Xbox Microsoft Flight Simulator.
+          </p>
+          <a href="#xoyokebridge" onclick="switchTab('xoyokebridge'); return false;">View Specs &amp; Downloads &rarr;</a>
         </div>
 
-        </main>
+        <div class="card">
+          <span class="tag tag-nearterm">Engineering Focus</span>
+          <h3>Modular Simulation Platforms</h3>
+          <p>
+            Developing scalable, affordable flight and driving cockpit architectures bridging the gap between consumer gaming peripherals and commercial training systems.
+          </p>
+          <a href="#roadmap" onclick="switchTab('roadmap'); return false;">View Product Roadmap &rarr;</a>
+        </div>
 
-<div style="margin-top: 35px; margin-bottom: 20px; text-align: center;">
-    <a href="XoYokeBridge_User_Manual.pdf" target="_blank" style="font-weight: bold; color: #24292e; text-decoration: underline; font-size: 1.1rem;">
-        📖 Download the Official XoYokeBridge User Manual (PDF)
-    </a>
-</div>
+        <div class="card">
+          <span class="tag tag-future">B2B Collaboration</span>
+          <h3>North American OEM / ODM</h3>
+          <p>
+            Partnering with qualified engineering and manufacturing organizations to bring specialized simulation hardware and training platforms to the North American market.
+          </p>
+          <a href="#partnerships" onclick="switchTab('partnerships'); return false;">Partner With Us &rarr;</a>
+        </div>
+      </div>
 
-        <footer>
-            &copy; 2026 XOANON LLC. All rights reserved. Distributed under strict corporate asset safety protections. CONTACT: support@xoanonllc.com
-        </footer>
-    </div>
+      <div class="founder-card">
+        <div class="eyebrow">Engineering Leadership</div>
+        <h3>Founded by Jacob Kuruvilla</h3>
+        <p>
+          Founded by <strong>Jacob Kuruvilla</strong>, an engineer with more than <strong>25 years of experience</strong> spanning industrial engineering, power systems, electronics design, software development, product prototyping, and control systems.
+        </p>
+        <ul class="credentials-list">
+          <li>25+ Years Industrial Engineering</li>
+          <li>Electronics &amp; Embedded Design</li>
+          <li>Software &amp; Virtualization Architecture</li>
+          <li>Control &amp; Power Systems</li>
+          <li>End-to-End Product Prototyping</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 2: XOYOKEBRIDGE PRODUCT & DOWNLOADS -->
+    <section id="xoyokebridge" class="page-section">
+      <div class="card" style="margin-bottom: 2rem;">
+        <div class="product-header">
+          <img src="logo.png" alt="XoYokeBridge Logo" class="product-logo" onerror="this.style.display='none'" />
+          <div>
+            <div class="eyebrow" style="margin-bottom: 0.25rem;">Commercial Flight Simulation Hardware &amp; Software</div>
+            <h1 style="font-size: 1.9rem; margin-bottom: 0;">XoYokeBridge</h1>
+          </div>
+        </div>
+        <h2 style="border: none; padding-bottom: 0; font-size: 1.35rem; color: var(--accent);">
+          Advanced Custom Hardware Bridge for Xbox Microsoft Flight Simulator (MSFS) using Logitech Yoke
+        </h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>XoYokeBridge - Hardware that connects to Logitech Yoke</h3>
+          <p>
+            The XoYokeBridge hardware-and-firmware system empowers you to use a Logitech flight yoke, throttle quadrant, and rudder pedals to control Microsoft Flight Simulator on an Xbox ecosystem.
+          </p>
+          <p>
+            The XoYokeBridge hardware unit connects directly to your Logitech equipment, instantly recognizing the yoke, switches, and pedal inputs to read your movements with precision. Operating over your home Wi-Fi network, it automatically locates your network's computer to beam your real-time control data across the room with near-zero latency, using integrated indicator lights to display streaming status, automatically recovering from temporary network drops, and featuring a built-in setup interface for effortless network updates.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>XoYokeBridge v1.0 - Software</h3>
+          <p style="color: var(--text-main); font-weight: 500;">
+            Seamlessly map your custom hardware input data directly into the Xbox ecosystem using an automated local virtualization layer.
+          </p>
+          <p>
+            The XoYokeBridge software receives this wireless data stream, cleans and calibrates the control signals, and converts them into a virtual Xbox controller format. The Xbox app or Microsoft Flight Simulator then reads the flight hardware as a native, fully responsive game controller.
+          </p>
+          <p>
+            In simple terms, the entire system acts like a high-speed wireless translator that captures commands from your flight controls and instantly converts them into standard Xbox inputs, allowing you to fly your aircraft without long, messy USB cables. You can hide the PC.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Installation Instructions &amp; Downloads</h2>
+
+        <div class="note-box">
+          <strong>&#128230; System Note:</strong> The configuration installer automatically coordinates the verified, industry-standard <strong>ViGEmBus Framework</strong> onto your machine to cleanly bridge flight hardware mechanics directly into the Windows gaming environment. No other software or separate driver downloads are required.
+        </div>
+
+        <div class="download-bar">
+          <a href="XoYokeBridge_Setup.exe" class="btn btn-primary" download>
+            <img src="download-icon.png" alt="" class="download-icon" onerror="this.style.display='none'" />
+            Download XoYokeBridge Installer (.exe)
+          </a>
+          <a href="XoYokeBridge_User_Manual.pdf" class="btn btn-secondary" target="_blank" rel="noopener">
+            &#128214; Download the Official XoYokeBridge User Manual (PDF)
+          </a>
+        </div>
+
+        <ol class="install-steps">
+          <li>Click the Download button above and save the installer to your device.</li>
+          <li>Double-click <strong>XoYokeBridge_Setup.exe</strong> to initiate the configuration wizard.</li>
+          <li>Review and accept the End User License Agreement (EULA) registered under <strong>XOANON LLC</strong>.</li>
+          <li>The setup interface will automatically initialize the essential ViGEmBus framework in the background.</li>
+          <li>Toggle the checkbox to generate a desktop utility shortcut icon, and click <strong>Finish</strong> to complete deployment.</li>
+        </ol>
+
+        <div class="warning-box">
+          <h3>Developer Transparency Note (SmartScreen Filter)</h3>
+          <p>
+            Because XoYokeBridge is an independent, specialized flight simulation tool delivered directly from our domain rather than standard retail store frameworks, browsers or Windows SmartScreen may flag the initial download as unrecognized.
+          </p>
+          <p>
+            This is expected behavior for specialized indie development utilities. The underlying application architecture has been formally analyzed and officially cleared of all malware and security flags by Microsoft Security Intelligence (<strong>Tracking ID: 7a596422-0704-4292-894e-f90cbae0188e</strong>).
+          </p>
+          <p style="margin-bottom: 0;">
+            To safely run the deployment wizard: Click <strong>More Info</strong> inside the blue alert interface overlay, and select <strong>Run Anyway</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ABOUT XOANON & FOUNDER -->
+    <section id="about" class="page-section">
+      <div class="card" style="margin-bottom: 2rem;">
+        <div class="eyebrow">Corporate Profile</div>
+        <h1>About XOANON LLC</h1>
+        <p style="font-size: 1.1rem; color: var(--text-main);">
+          <strong>XOANON LLC</strong> is a U.S.-based technology company focused on simulation products, specialized gaming hardware, embedded electronics, software development, and human-machine interface technologies.
+        </p>
+        <p>
+          The company develops products for the gaming, enthusiast, and training simulation markets. Current projects include custom flight-simulation hardware integration solutions and future modular simulation platforms intended for both consumer and professional applications.
+        </p>
+        <p style="margin-bottom: 0;">
+          XOANON's mission is to identify underserved simulation market opportunities and transform them into practical, affordable products through strategic engineering and manufacturing partnerships.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Core Capabilities</h3>
+          <p>
+            Unlike concept-only startups, XOANON LLC designs, prototypes, tests, and deploys real hardware-and-software systems directly to end users.
+          </p>
+          <ul style="margin-left: 1.25rem; color: var(--text-muted);">
+            <li style="margin-bottom: 0.5rem;">Embedded hardware &amp; wireless firmware architecture</li>
+            <li style="margin-bottom: 0.5rem;">Low-latency human-machine interface (HMI) translation</li>
+            <li style="margin-bottom: 0.5rem;">Windows virtualization drivers &amp; control signal calibration</li>
+            <li style="margin-bottom: 0.5rem;">Modular mechanical &amp; cockpit system integration</li>
+          </ul>
+        </div>
+
+        <div class="card card-highlight">
+          <h3>Founder &amp; Principal Engineer</h3>
+          <p style="color: var(--text-main); font-weight: 500;">
+            Founded by Jacob Kuruvilla
+          </p>
+          <p>
+            Jacob Kuruvilla brings more than <strong>25 years of hands-on engineering experience</strong> spanning industrial engineering, power systems, electronics design, software development, product prototyping, and control systems.
+          </p>
+          <p style="margin-bottom: 0;">
+            His background bridges industrial-grade control reliability with cost-effective consumer and commercial product execution.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRODUCT ROADMAP -->
+    <section id="roadmap" class="page-section">
+      <div class="hero" style="padding: 2.25rem;">
+        <div class="eyebrow">Long-Term Product Strategy</div>
+        <h1>Product Roadmap</h1>
+        <p style="margin-bottom: 0;">
+          XOANON LLC is scaling from proven peripheral integration hardware into complete, modular simulation ecosystems for both enthusiast and professional training applications.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-highlight">
+          <span class="tag tag-current">Phase 1 &bull; Current</span>
+          <h3>XoYokeBridge Flight-Simulation Interface</h3>
+          <p>
+            In-market hardware, firmware, and Windows virtualization software connecting Logitech flight yokes, quadrants, and rudder pedals wirelessly to Xbox Microsoft Flight Simulator.
+          </p>
+          <button class="btn btn-secondary" style="margin-top: 0.5rem;" onclick="switchTab('xoyokebridge')">View Live Product</button>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-nearterm">Phase 2 &bull; Near-Term</span>
+          <h3>Modular Flight Simulation Cockpit Systems</h3>
+          <p>
+            Configurable, expandable cockpit hardware modules, avionics panels, and structural frames engineered for affordable home training and flight school familiarization.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-future">Phase 3 &bull; Future</span>
+          <h3>Driving, Racing &amp; Professional Training Simulators</h3>
+          <p>
+            Multi-domain expansion into modular driving and racing simulator platforms alongside specialized professional and industrial training simulator products.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: OEM / ODM PARTNERSHIPS -->
+    <section id="partnerships" class="page-section">
+      <div class="card card-highlight" style="margin-bottom: 2rem;">
+        <div class="eyebrow">Strategic Manufacturing &amp; Engineering Alliances</div>
+        <h1>OEM &amp; ODM Partnerships</h1>
+        <p style="font-size: 1.1rem; color: var(--text-main);">
+          <strong>XOANON LLC</strong> actively explores OEM and ODM relationships with qualified engineering and manufacturing organizations interested in serving the North American simulation and gaming markets.
+        </p>
+        <p style="margin-bottom: 0;">
+          By combining XOANON's U.S. market insight, system architecture, and HMI software expertise with established manufacturing and simulation engineering partners, we accelerate time-to-market for practical, high-value simulation products.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>What XOANON Brings to Partners</h3>
+          <ul style="margin-left: 1.25rem; color: var(--text-muted);">
+            <li style="margin-bottom: 0.6rem;"><strong>North American Market Access:</strong> Direct positioning, product specification, and commercialization in the U.S. consumer and training sectors.</li>
+            <li style="margin-bottom: 0.6rem;"><strong>Proven Engineering Leadership:</strong> 25+ years of industrial, electronics, control systems, and software integration experience.</li>
+            <li style="margin-bottom: 0.6rem;"><strong>Software &amp; HMI Layer:</strong> Proprietary firmware, Windows driver/virtualization integration, and hardware-to-platform compatibility.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Ideal Partner Profiles</h3>
+          <ul style="margin-left: 1.25rem; color: var(--text-muted);">
+            <li style="margin-bottom: 0.6rem;"><strong>Simulation Systems Manufacturers:</strong> Companies building flight, automotive, industrial, or defense training hardware seeking North American distribution or co-branded products.</li>
+            <li style="margin-bottom: 0.6rem;"><strong>OEM / ODM Electronics &amp; Mechanical Partners:</strong> Engineering-driven manufacturers capable of scaling custom cockpit frames, control modules, and electro-mechanical assemblies.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: center; padding: 2.25rem;">
+        <h3>Initiate a Partnership Discussion</h3>
+        <p style="max-width: 620px; margin: 0 auto 1.5rem;">
+          Interested in exploring OEM/ODM collaboration, joint product development, or North American market representation with XOANON LLC?
+        </p>
+        <a href="mailto:contact@xoanonllc.com?subject=OEM%2FODM%20Partnership%20Inquiry%20-%20XOANON%20LLC" class="btn btn-primary">
+          Contact XOANON LLC Engineering &amp; Partnerships
+        </a>
+        <p style="font-size: 0.85rem; margin-top: 0.75rem; margin-bottom: 0;">
+          <em>Note: Update the email address in the HTML link above if you use a different corporate contact email.</em>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p style="margin-bottom: 0.35rem;">
+      &copy; 2026 <strong>XOANON LLC</strong>. All rights reserved. Distributed under strict corporate asset safety protections.
+    </p>
+    <p style="font-size: 0.8rem; margin-bottom: 0;">
+      Simulation Hardware &bull; Embedded Electronics &bull; Human-Machine Interface Technologies
+    </p>
+  </footer>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetSection = document.getElementById(tabId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
 
 </body>
 </html>
