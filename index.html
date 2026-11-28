@@ -63,7 +63,12 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-
+.brand-logo {
+  height: 60px; /* Keeps "ENGINEERS OF ART" readable inside your 1rem padded navbar */
+  width: auto;
+  display: block;
+  mix-blend-mode: lighten; /* Blends the black JPG background into rgba(11, 15, 23, 0.92) */
+}
     .brand {
       display: flex;
       align-items: center;
@@ -404,10 +409,11 @@
   <!-- Navigation Header -->
   <header>
     <div class="nav-container">
-      <div class="brand" onclick="switchTab('overview')">
-        <span>XOANON LLC</span>
+           <div class="brand" onclick="switchTab('overview')">
+        <img src="Xoanon%20LLC%20Logo%20black.jpg" alt="XOANON LLC - Engineers of Art" class="brand-logo">
         <span class="brand-badge">SIMULATION &amp; HMI</span>
       </div>
+
       <nav aria-label="Primary Navigation">
         <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
         <button class="nav-btn" data-tab="xoyokebridge" onclick="switchTab('xoyokebridge')">XoYokeBridge</button>
